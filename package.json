@@ -12,7 +12,13 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "pnpm --filter mobile exec tsc --noEmit",
-    "test": "vitest run"
+    "dev:frontend": "pnpm --filter mobile web",
+    "dev:backend": "pnpm --filter api start:dev",
+    "build:frontend": "pnpm --filter mobile exec expo export --platform web",
+    "build:backend": "pnpm --filter api build",
+    "typecheck:frontend": "pnpm --filter mobile exec tsc --noEmit",
+    "typecheck:backend": "pnpm --filter api exec tsc --noEmit",
+    "typecheck": "pnpm typecheck:frontend && pnpm typecheck:backend",
+    "test": "vitest run --exclude 'apps/backend/**' && pnpm --filter api test"
   }
 }

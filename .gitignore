@@ -1,6 +1,6 @@
 node_modules/
-src/apps/mobile/android/
-src/apps/mobile/ios/
+apps/frontend/android/
+apps/frontend/ios/
 .expo/
 dist/
 build/
@@ -10,3 +10,4 @@ build/
 .env.*
 !.env.example
 *.log
+*.tsbuildinfo

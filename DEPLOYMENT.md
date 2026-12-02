@@ -36,7 +36,7 @@ From the repository root, sign in to Expo, then link the app and build an APK
 for the Android Emulator:
 
 ```powershell
-Set-Location .\src\apps\mobile
+Set-Location .\apps\frontend
 pnpm dlx eas-cli login
 pnpm dlx eas-cli build:configure
 # Replace the URL below with the exact URL Render gives your service.
@@ -55,7 +55,7 @@ The MongoDB URI stays only in Render's server environment.
 ## Local Android development
 
 For live development against the local API, set
-`EXPO_PUBLIC_API_URL=http://10.0.2.2:3000` in `src/apps/mobile/.env`;
+`EXPO_PUBLIC_API_URL=http://10.0.2.2:3000` in `apps/frontend/.env`;
 `10.0.2.2` routes from the Android emulator to the host computer. `localhost`
 inside Android refers to the emulator itself. Start MongoDB and the API with:
 
