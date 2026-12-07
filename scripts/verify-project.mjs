@@ -173,6 +173,65 @@ check(
     exists('apps/frontend/src/mappers/leaderboard.mapper.ts'),
 );
 
+console.log('\n=== 6. BACKEND CLEAN ARCHITECTURE, API & OPS ===');
+const backendMain = readText('apps/backend/src/main.ts');
+const authCtrl = readText(
+  'apps/backend/src/modules/auth/presentation/auth.controller.ts',
+);
+const aiMod = readText('apps/backend/src/modules/ai/ai.module.ts');
+check(
+  'Đã dọn thư mục thừa src/ & lib/ và đồng nhất tên package @caro/*',
+  !exists('src') &&
+    !exists('lib') &&
+    mobilePkg?.name === '@caro/frontend' &&
+    readJson('apps/backend/package.json')?.name === '@caro/backend',
+);
+check(
+  'Đủ tầng domain/ & infrastructure/ cho auth, match, history, leaderboard, ai',
+  exists('apps/backend/src/modules/auth/domain/auth.repository.port.ts') &&
+    exists('apps/backend/src/modules/match/domain/match.repository.port.ts') &&
+    exists('apps/backend/src/modules/history/domain/history.repository.port.ts') &&
+    exists('apps/backend/src/modules/leaderboard/domain/leaderboard.repository.port.ts') &&
+    exists('apps/backend/src/modules/ai/domain/ai-model.repository.port.ts'),
+);
+check(
+  'AuthController dùng RegisterBodyDto/LoginBodyDto + Swagger ApiTags',
+  authCtrl.includes('RegisterBodyDto') &&
+    authCtrl.includes('LoginBodyDto') &&
+    authCtrl.includes("@ApiTags('Auth')"),
+);
+check(
+  'AiModule đăng ký AiModelSchema & main.ts gắn GlobalExceptionFilter + Logging + WS',
+  aiMod.includes('AiModelSchema') &&
+    backendMain.includes('GlobalExceptionFilter') &&
+    backendMain.includes('StructuredLoggingInterceptor') &&
+    backendMain.includes('RealtimeGateway'),
+);
+
+console.log('\n=== 7. DOCKER, RL ENGINE & UNIT TESTS ===');
+check(
+  'Có Dockerfile, docker-compose.yml và service rl-trainer ONNX',
+  exists('apps/backend/Dockerfile') &&
+    exists('docker-compose.yml') &&
+    exists('services/rl-trainer/train_onnx.py') &&
+    readText('docker-compose.yml').includes('rl-trainer'),
+);
+check(
+  'Có RL Arena, Offline Replay và checkpoint models/caro15-rl.json',
+  exists('apps/backend/src/modules/ai/rl/arena.ts') &&
+    exists('apps/backend/src/modules/ai/rl/offline-replay.ts') &&
+    exists('apps/backend/models/caro15-rl.json'),
+);
+check(
+  'Có unit test cho auth, match, history, leaderboard, ai và realtime',
+  exists('apps/backend/src/modules/auth/application/auth.service.spec.ts') &&
+    exists('apps/backend/src/modules/match/application/match.service.spec.ts') &&
+    exists('apps/backend/src/modules/history/application/history.service.spec.ts') &&
+    exists('apps/backend/src/modules/leaderboard/application/leaderboard.service.spec.ts') &&
+    exists('apps/backend/src/modules/ai/application/get-ai-move.use-case.spec.ts') &&
+    exists('apps/backend/src/modules/realtime/realtime.gateway.spec.ts'),
+);
+
 console.log('\n==============================');
 console.log(`KẾT QUẢ: ${passed}/${passed + failed} đạt | ${failed} lỗi`);
 if (failed > 0) process.exit(1);

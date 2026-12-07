@@ -47,9 +47,7 @@ export function BoardCell({
     >
       {value && (
         <Animated.View style={animatedStyle}>
-          <Text
-            className={`text-4xl font-black leading-none ${textColorClass}`}
-          >
+          <Text className={`text-4xl font-black leading-none ${textColorClass}`}>
             {value}
           </Text>
         </Animated.View>

@@ -1,4 +1,4 @@
-# Caro 5x5 monorepo
+# Caro 15x15 monorepo
 
 This repository contains independently runnable frontend and backend workspaces,
 plus a shared package for game rules, domain types, and API DTOs.
@@ -47,7 +47,7 @@ Open the web URL printed by Expo, usually `http://localhost:8081`.
 ```powershell
 pnpm build:frontend
 pnpm build:backend
-pnpm --filter mobile android
+pnpm --filter @caro/frontend android
 pnpm typecheck:frontend
 pnpm typecheck:backend
 ```

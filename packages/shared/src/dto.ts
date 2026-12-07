@@ -41,6 +41,39 @@ export interface CreateMatchHistoryDto {
   difficulty?: AiDifficulty;
   winner: Player | 'DRAW';
   totalMoves: number;
+  humanPlayer?: Player;
+  moves?: number[];
+  aiModelVersion?: string;
+}
+
+export interface CreateMatchRequestDto {
+  mode: GameMode;
+  difficulty?: AiDifficulty;
+  humanPlayer?: Player;
+}
+
+export interface MakeMoveRequestDto {
+  moveIndex: number;
+}
+
+export interface MatchResponseDto {
+  id: string;
+  mode: GameMode;
+  difficulty?: AiDifficulty;
+  humanPlayer: Player;
+  currentTurn: Player;
+  board: CellValue[];
+  moves: number[];
+  status: 'PLAYING' | 'WIN' | 'DRAW';
+  winner: Player | null;
+  winningLine: number[];
+}
+
+export interface AiModelInfoDto {
+  version: string;
+  algorithm: string;
+  episodesTrained: number;
+  checkpointLoaded: boolean;
 }
 
 export type MatchHistoryDto = MatchHistoryItem;

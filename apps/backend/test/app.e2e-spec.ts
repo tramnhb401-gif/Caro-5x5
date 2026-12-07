@@ -21,7 +21,7 @@ describe('API (e2e)', () => {
     return request(app.getHttpServer())
       .get('/api/v1')
       .expect(200)
-      .expect('Caro 5x5 API is running');
+      .expect('Hello World!');
   });
 
   it('/api/v1/health/live (GET)', () => {

@@ -1,14 +1,13 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { authService } from '../services/auth.service';
-import { historyService } from '../services/history.service';
-import { useAuthStore } from './auth.store';
-import { useHistoryStore } from './history.store';
-
 vi.mock('../core/auth/session-storage', () => ({
   loadAccessToken: vi.fn().mockResolvedValue(null),
   saveAccessToken: vi.fn().mockResolvedValue(undefined),
   removeAccessToken: vi.fn().mockResolvedValue(undefined),
 }));
+import { authService } from '../services/auth.service';
+import { historyService } from '../services/history.service';
+import { useAuthStore } from './auth.store';
+import { useHistoryStore } from './history.store';
 
 describe('Auth & History Services + Stores', () => {
   beforeEach(() => {

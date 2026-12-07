@@ -1,3 +1,5 @@
+import { HISTORY_REPOSITORY } from './domain/history.repository.port';
+import { MongooseHistoryRepository } from './infrastructure/mongoose-history.repository';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from '../auth/auth.module';
@@ -18,6 +20,13 @@ import {
     ]),
   ],
   controllers: [HistoryController],
-  providers: [HistoryService],
+  providers: [
+    HistoryService,
+    {
+      provide: HISTORY_REPOSITORY,
+      useClass: MongooseHistoryRepository,
+    },
+  ],
+  exports: [HISTORY_REPOSITORY],
 })
 export class HistoryModule {}

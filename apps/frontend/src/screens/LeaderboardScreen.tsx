@@ -8,8 +8,9 @@ export function LeaderboardScreen() {
   const { rankedPlayers, isLoading } = useLeaderboard();
 
   return (
-    <View className="flex-1 bg-surface-bg px-5 pt-14">
-      <View className="mb-5 flex-row items-center justify-between">
+    <View className="flex-1 bg-surface-bg px-4 pt-6 sm:px-6 sm:pt-10">
+      <View className="w-full max-w-2xl flex-1 self-center">
+        <View className="mb-5 flex-row items-center justify-between">
         <TouchableOpacity
           onPress={() => router.back()}
           className="rounded-xl bg-white px-4 py-2 shadow-sm"
@@ -83,6 +84,7 @@ export function LeaderboardScreen() {
           </View>
         </ScrollView>
       )}
+      </View>
     </View>
   );
 }

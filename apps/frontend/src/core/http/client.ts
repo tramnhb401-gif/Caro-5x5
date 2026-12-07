@@ -43,7 +43,11 @@ export const httpClient = {
   get: <T>(path: string, timeoutMs?: number): Promise<T> =>
     requestWithTimeout<T>(path, { method: 'GET' }, timeoutMs),
 
-  post: <T, B>(path: string, body: B, timeoutMs?: number): Promise<T> =>
+  post: <T, B>(
+    path: string,
+    body: B,
+    timeoutMs?: number,
+  ): Promise<T> =>
     requestWithTimeout<T>(
       path,
       {

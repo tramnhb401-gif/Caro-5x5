@@ -6,15 +6,44 @@ services:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-caro}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-caro-local-dev}
     ports:
-      - '27018:27017'
+      - "27018:27017"
     volumes:
       - caro-mongodb-data:/data/db
     healthcheck:
-      test:
-        ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      MONGODB_URI: mongodb://caro:caro-local-dev@mongodb:27017/caro?authSource=admin
+      CORS_ORIGIN: http://localhost:8081,http://localhost:8082,http://127.0.0.1:8081,http://127.0.0.1:8082
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./apps/backend/models:/app/apps/backend/models
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/v1/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  rl-trainer:
+    build:
+      context: ./services/rl-trainer
+      dockerfile: Dockerfile
+    profiles: ["ml"]
+    volumes:
+      - ./apps/backend/models:/models
 
 volumes:
   caro-mongodb-data:

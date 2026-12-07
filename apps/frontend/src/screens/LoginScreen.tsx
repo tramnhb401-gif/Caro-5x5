@@ -5,6 +5,7 @@ import {
   TextInput,
   TouchableOpacity,
   KeyboardAvoidingView,
+  ScrollView,
   Platform,
 } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
@@ -52,11 +53,23 @@ export function LoginScreen() {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      className="flex-1 items-center justify-center bg-surface-bg px-6"
+      className="flex-1 bg-surface-bg"
     >
-      <View className="w-full max-w-sm rounded-3xl bg-surface-card p-6 shadow-md">
+      <ScrollView
+        className="flex-1"
+        style={{ flex: 1, minHeight: 0 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingHorizontal: 24,
+          paddingVertical: 24,
+        }}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View className="w-full max-w-sm rounded-3xl bg-surface-card p-6 shadow-md">
         <Text className="text-center text-3xl font-extrabold text-slate-900">
-          Caro 5x5
+          Caro 15x15
         </Text>
         <Text className="mb-6 mt-1 text-center text-sm text-slate-500">
           {isRegisterMode
@@ -172,7 +185,8 @@ export function LoginScreen() {
               : 'Chưa có tài khoản? Đăng ký ngay'}
           </Text>
         </TouchableOpacity>
-      </View>
+        </View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }

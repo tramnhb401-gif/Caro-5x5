@@ -7,6 +7,7 @@ import type {
 } from '@caro/shared';
 import { httpClient } from '../core/http/client';
 import { setHttpAuthToken } from '../core/http/interceptors';
+import { resolveWsUrl, socketClient } from '../core/socket/socket.client';
 import {
   loadAccessToken,
   removeAccessToken,
@@ -17,8 +18,14 @@ import { AuthResponseDto, UserProfileDto } from '../types/auth.dto';
 
 const hasRemoteApi = () => Boolean(process.env.EXPO_PUBLIC_API_URL);
 
+function connectRealtimeSocket(token: string): void {
+  const wsUrl = resolveWsUrl();
+  if (wsUrl) socketClient.connect(wsUrl, token);
+}
+
 async function rememberAccessToken(token: string): Promise<void> {
   setHttpAuthToken(token);
+  connectRealtimeSocket(token);
   try {
     await saveAccessToken(token);
   } catch (error) {
@@ -50,6 +57,7 @@ export const authService = {
     setHttpAuthToken(token);
     try {
       const dto = await httpClient.get<UserProfileDto>('/api/v1/auth/me');
+      connectRealtimeSocket(token);
       return mapUserProfileDtoToDomain(dto);
     } catch (error) {
       if (isUnauthorized(error)) {
@@ -156,6 +164,7 @@ export const authService = {
         );
       }
     } finally {
+      socketClient.disconnect();
       setHttpAuthToken(null);
       try {
         await removeAccessToken();

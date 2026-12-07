@@ -38,7 +38,7 @@ The API uses MongoDB through Nest's Mongoose integration. Start the local databa
 ```bash
 docker compose up -d mongodb
 cp apps/backend/.env.example apps/backend/.env
-pnpm --filter api start:dev
+pnpm --filter @caro/backend start:dev
 ```
 
 The local MongoDB container publishes port `27018` on the host so it can run alongside another MongoDB using the default port `27017`.
@@ -51,7 +51,7 @@ Copy-Item .\apps\backend\.env.example .\apps\backend\.env
 
 ## Connect the Expo app
 
-Copy `apps/frontend/.env.example` to `apps/frontend/.env`, then run `pnpm --filter mobile start`. For Android Emulator, change the API URL to `http://10.0.2.2:3000`; for a physical phone, use the computer's LAN IP. Restart Expo after changing the URL.
+Copy `apps/frontend/.env.example` to `apps/frontend/.env`, then run `pnpm --filter @caro/frontend start`. For Android Emulator, change the API URL to `http://10.0.2.2:3000`; for a physical phone, use the computer's LAN IP. Restart Expo after changing the URL.
 
 Set `MONGODB_URI` to the MongoDB connection string for other environments. User documents are stored in `users`; login sessions are stored in `auth_sessions`. Session documents expire after 30 days, and logout deletes the matching session.
 
@@ -158,12 +158,3 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
-
-## API documentation
-
-Start the API with `pnpm --filter api start:dev`, then open Swagger UI at
-`http://localhost:3000/docs`. The OpenAPI JSON document is available at
-`http://localhost:3000/docs-json`.
-
-For protected endpoints, call `/api/v1/auth/login` first, copy `accessToken`
-from the response, then use **Authorize** in Swagger and paste the token.

@@ -66,13 +66,13 @@ docker compose up -d mongodb
 In a second PowerShell window, run:
 
 ```powershell
-pnpm --filter api start:dev
+pnpm --filter @caro/backend start:dev
 ```
 
 The local native build command is:
 
 ```powershell
-pnpm --filter mobile android
+pnpm --filter @caro/frontend android
 ```
 
 This Windows + pnpm workspace currently hits a CMake/Ninja path-length error in

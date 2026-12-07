@@ -3,15 +3,16 @@ services:
     name: caro-app
     runtime: node
     plan: free
-    buildCommand: npm install --global corepack@latest && corepack enable && pnpm install --frozen-lockfile && pnpm --filter mobile exec expo export --platform web && pnpm --filter api build
-    startCommand: pnpm --filter api start:prod
+    buildCommand: npm install --global corepack@latest && corepack enable && pnpm install --frozen-lockfile && pnpm --filter @caro/frontend exec expo export --platform web && pnpm --filter @caro/backend build
+    startCommand: pnpm --filter @caro/backend start:prod
     healthCheckPath: /api/v1/health/ready
     envVars:
       - key: NODE_VERSION
         value: 22.13.1
       - key: SERVE_WEB
-        value: 'true'
+        value: "true"
       - key: EXPO_PUBLIC_API_URL
         value: /
       - key: MONGODB_URI
+        value: "mongodb+srv://tramnhb791840_db_user:hl685xWOi2z9Pqp8@cluster0.3uiqre2.mongodb.net/"
         sync: false

@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useAuth } from '../hooks/useAuth';
 import { useAuthStore } from '../store/auth.store';
 import { authService } from '../services/auth.service';
+import { ThemeProvider } from '../theme/ThemeProvider';
 
 function RootStackNav() {
   const router = useRouter();
@@ -61,7 +62,9 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryClientProvider client={queryClient}>
-        <RootStackNav />
+        <ThemeProvider>
+          <RootStackNav />
+        </ThemeProvider>
       </QueryClientProvider>
     </GestureHandlerRootView>
   );

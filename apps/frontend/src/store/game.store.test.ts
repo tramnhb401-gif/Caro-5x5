@@ -7,7 +7,7 @@ describe('useGameStore (pure client state)', () => {
     useGameStore.getState().initGame('PVP_LOCAL');
   });
 
-  it('1. Khởi tạo bàn cờ 25 ô rỗng và lượt X đầu tiên', () => {
+  it('1. Khởi tạo bàn cờ 225 ô rỗng và lượt X đầu tiên', () => {
     const state = useGameStore.getState();
     expect(state.board).toHaveLength(TOTAL_CELLS);
     expect(state.board.every((cell) => cell === null)).toBe(true);
@@ -36,7 +36,7 @@ describe('useGameStore (pure client state)', () => {
     useGameStore.getState().setResult({
       status: 'WIN',
       winner: 'X',
-      winningLine: [0, 1, 2, 3],
+      winningLine: [0, 1, 2, 3, 4],
     });
 
     useGameStore.getState().resetBoard();

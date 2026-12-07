@@ -1,13 +1,22 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import type { AiDifficulty, GameMode, Player } from '@caro/shared';
-import type { HydratedDocument } from 'mongoose';
+import { Types, type HydratedDocument } from 'mongoose';
+import { TOTAL_CELLS, type AiDifficulty, type GameMode, type Player } from '@caro/shared';
 
 export type MatchHistoryDocument = HydratedDocument<MatchHistory>;
 
 @Schema({ collection: 'match_history' })
 export class MatchHistory {
-  @Prop({ required: true })
-  userId: string;
+  @Prop({ type: Types.ObjectId, ref: 'User', required: true })
+  userId: Types.ObjectId;
+
+  @Prop({ enum: ['X', 'O'], default: 'X' })
+  humanPlayer: Player;
+
+  @Prop({ type: [Number], default: [] })
+  moves: number[]; // Chuỗi chỉ số ô (0..224) theo thứ tự đánh — dữ liệu vàng cho RL
+
+  @Prop({ type: String })
+  aiModelVersion?: string; // vd: "minimax-v1" hoặc "rl-ppo-v3"
 
   @Prop({ required: true, enum: ['PVP_LOCAL', 'PVE'] })
   mode: GameMode;
@@ -18,7 +27,7 @@ export class MatchHistory {
   @Prop({ required: true, enum: ['X', 'O', 'DRAW'] })
   winner: Player | 'DRAW';
 
-  @Prop({ required: true, min: 1, max: 25 })
+  @Prop({ required: true, min: 1, max: TOTAL_CELLS })
   totalMoves: number;
 
   @Prop({ required: true, default: Date.now })

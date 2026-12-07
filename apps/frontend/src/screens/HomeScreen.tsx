@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { AiDifficulty, Player } from '@caro/shared';
 import { useGame } from '../hooks/useGame';
 import { useAuth } from '../hooks/useAuth';
+import { useTheme } from '../theme/ThemeProvider';
 
 const DIFFICULTIES: { value: AiDifficulty; label: string }[] = [
   { value: 'easy', label: 'Dễ' },
@@ -21,6 +22,8 @@ export function HomeScreen() {
   const router = useRouter();
   const { startNewGame } = useGame();
   const { user, logout } = useAuth();
+  const { mode: themeMode, toggleTheme } = useTheme();
+  const isDark = themeMode === 'dark';
 
   const [selectedDifficulty, setSelectedDifficulty] =
     useState<AiDifficulty>('medium');
@@ -30,9 +33,7 @@ export function HomeScreen() {
   const handlePlayAI = () => {
     const humanPlayer: Player =
       selectedStarter === 'random'
-        ? Math.random() < 0.5
-          ? 'X'
-          : 'O'
+        ? (Math.random() < 0.5 ? 'X' : 'O')
         : selectedStarter === 'human'
           ? 'X'
           : 'O';
@@ -46,7 +47,34 @@ export function HomeScreen() {
   };
 
   return (
-    <View className="flex-1 items-center justify-center bg-surface-bg px-6">
+    <ScrollView
+      className={`flex-1 ${isDark ? 'bg-slate-950' : 'bg-surface-bg'}`}
+      style={{ flex: 1, minHeight: 0 }}
+      contentContainerStyle={{
+        flexGrow: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingHorizontal: 24,
+        paddingVertical: 20,
+      }}
+    >
+      <View className="mb-3 w-full max-w-xs flex-row justify-end">
+        <TouchableOpacity
+          onPress={toggleTheme}
+          activeOpacity={0.8}
+          className={`rounded-full border px-3 py-1.5 ${
+            isDark
+              ? 'border-slate-700 bg-slate-900'
+              : 'border-slate-200 bg-white'
+          }`}
+        >
+          <Text
+            className={`text-xs font-semibold ${isDark ? 'text-amber-300' : 'text-slate-700'}`}
+          >
+            {isDark ? '☀️ Sáng' : '🌙 Tối'}
+          </Text>
+        </TouchableOpacity>
+      </View>
       {user && (
         <View className="mb-8 w-full max-w-xs flex-row items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-sm">
           <View>
@@ -71,11 +99,15 @@ export function HomeScreen() {
       )}
 
       <View className="mb-7 items-center">
-        <Text className="text-4xl font-extrabold tracking-tight text-slate-900">
-          Caro 5x5
+        <Text
+          className={`text-4xl font-extrabold tracking-tight ${isDark ? 'text-slate-100' : 'text-slate-900'}`}
+        >
+          Caro 15x15
         </Text>
-        <Text className="mt-1.5 text-sm text-slate-500">
-          4 quân liên tiếp để chiến thắng
+        <Text
+          className={`mt-1.5 text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}
+        >
+          5 quân liên tiếp để chiến thắng
         </Text>
       </View>
 
@@ -175,6 +207,6 @@ export function HomeScreen() {
           </TouchableOpacity>
         </View>
       </View>
-    </View>
+    </ScrollView>
   );
 }

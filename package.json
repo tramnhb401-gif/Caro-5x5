@@ -12,13 +12,13 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "dev:frontend": "pnpm --filter mobile web",
-    "dev:backend": "pnpm --filter api start:dev",
-    "build:frontend": "pnpm --filter mobile exec expo export --platform web",
-    "build:backend": "pnpm --filter api build",
-    "typecheck:frontend": "pnpm --filter mobile exec tsc --noEmit",
-    "typecheck:backend": "pnpm --filter api exec tsc --noEmit",
+    "dev:frontend": "pnpm --filter @caro/frontend web",
+    "dev:backend": "pnpm --filter @caro/backend start:dev",
+    "build:frontend": "pnpm --filter @caro/frontend exec expo export --platform web",
+    "build:backend": "pnpm --filter @caro/backend build",
+    "typecheck:frontend": "pnpm --filter @caro/frontend exec tsc --noEmit",
+    "typecheck:backend": "pnpm --filter @caro/backend exec tsc --noEmit",
     "typecheck": "pnpm typecheck:frontend && pnpm typecheck:backend",
-    "test": "vitest run --exclude 'apps/backend/**' && pnpm --filter api test"
+    "test": "vitest run"
   }
 }

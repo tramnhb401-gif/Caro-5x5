@@ -53,7 +53,7 @@ export function checkGameResult(
     }
   }
 
-  // Không ai thắng: nếu 25 ô đã kín thì Hòa, ngược lại vẫn đang chơi
+  // Không ai thắng: nếu 225 ô đã kín thì Hòa, ngược lại vẫn đang chơi
   const isBoardFull = board.every((cell) => cell !== null);
   if (isBoardFull) {
     return { status: 'DRAW', winner: null, winningLine: [] };

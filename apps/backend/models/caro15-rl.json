@@ -1,0 +1,20 @@
+{
+  "version": "ts-rl-pg-v1",
+  "algorithm": "REINFORCE-PolicyGradient-TS",
+  "episodesTrained": 200,
+  "weights": [
+    6.2657,
+    5.2526,
+    4.0397,
+    3.3696,
+    1.4569,
+    1.243,
+    2.0759,
+    1.3737,
+    0.7081,
+    0.3959,
+    2.244,
+    1.1592
+  ],
+  "updatedAt": "2026-12-07T06:36:54.599Z"
+}

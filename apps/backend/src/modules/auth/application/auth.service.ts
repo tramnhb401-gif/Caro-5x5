@@ -7,24 +7,23 @@ import {
 import {
   BadRequestException,
   ConflictException,
+  Inject,
   Injectable,
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import type { AuthResponseDto, UserProfileDto } from '@caro/shared';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
-import { AuthSession } from '../schemas/auth-session.schema';
-import { User, UserDocument } from '../schemas/user.schema';
+import {
+  AUTH_REPOSITORY,
+  type IAuthRepository,
+} from '../domain/auth.repository.port';
 
 @Injectable()
 export class AuthService {
   private readonly sessionLifetimeMs = 30 * 24 * 60 * 60 * 1000;
 
   constructor(
-    @InjectModel(User.name) private readonly userModel: Model<User>,
-    @InjectModel(AuthSession.name)
-    private readonly sessionModel: Model<AuthSession>,
+    @Inject(AUTH_REPOSITORY) private readonly authRepo: IAuthRepository,
   ) {}
 
   async register(
@@ -35,14 +34,14 @@ export class AuthService {
     const normalizedUsername = username.trim();
     const normalizedEmail = email.trim().toLowerCase();
     this.validateCredentials(normalizedUsername, normalizedEmail, password);
-    if (await this.userModel.exists({ email: normalizedEmail })) {
+    if (await this.authRepo.emailExists(normalizedEmail)) {
       throw new ConflictException('Email đã được sử dụng.');
     }
 
     const passwordSalt = randomBytes(16).toString('hex');
-    let user: UserDocument;
+    let user: UserProfileDto;
     try {
-      user = await this.userModel.create({
+      user = await this.authRepo.createUser({
         username: normalizedUsername,
         email: normalizedEmail,
         passwordSalt,
@@ -59,75 +58,45 @@ export class AuthService {
 
   async login(email: string, password: string): Promise<AuthResponseDto> {
     const normalizedEmail = email.trim().toLowerCase();
-    const user = await this.userModel
-      .findOne({ email: normalizedEmail })
-      .select('+passwordSalt +passwordHash')
-      .exec();
+    const user =
+      await this.authRepo.findUserWithCredentialsByEmail(normalizedEmail);
     if (
       !user ||
       !this.passwordMatches(password, user.passwordSalt, user.passwordHash)
     ) {
       throw new UnauthorizedException('Email hoặc mật khẩu không đúng.');
     }
-    return this.createSession(user);
+    const { passwordSalt: _s, passwordHash: _h, ...profile } = user;
+    return this.createSession(profile);
   }
 
   async logout(authorization?: string): Promise<{ message: string }> {
     const match = authorization?.match(/^Bearer\s+(.+)$/i);
     if (match) {
-      await this.sessionModel
-        .deleteOne({ tokenHash: this.hashToken(match[1]) })
-        .exec();
+      await this.authRepo.deleteSessionByTokenHash(this.hashToken(match[1]));
     }
     return { message: 'Đăng xuất thành công.' };
   }
 
   async getActiveUserId(accessToken: string): Promise<string | null> {
-    const session = await this.sessionModel
-      .findOne({
-        tokenHash: this.hashToken(accessToken),
-        expiresAt: { $gt: new Date() },
-      })
-      .select('userId')
-      .lean()
-      .exec();
-    return session?.userId ?? null;
+    return this.authRepo.findActiveSessionUserId(this.hashToken(accessToken));
   }
 
   async getUserProfile(userId: string): Promise<UserProfileDto> {
-    const user = await this.userModel.findById(userId).exec();
+    const user = await this.authRepo.findUserProfileById(userId);
     if (!user) throw new NotFoundException('Không tìm thấy tài khoản.');
-    return {
-      id: user.id,
-      username: user.username,
-      email: user.email,
-      elo: user.elo,
-      wins: user.wins,
-      losses: user.losses,
-      draws: user.draws,
-    };
+    return user;
   }
 
-  private async createSession(user: UserDocument): Promise<AuthResponseDto> {
+  private async createSession(user: UserProfileDto): Promise<AuthResponseDto> {
     const accessToken = randomBytes(32).toString('base64url');
     const expiresAt = new Date(Date.now() + this.sessionLifetimeMs);
-    await this.sessionModel.create({
-      tokenHash: this.hashToken(accessToken),
-      userId: user.id,
+    await this.authRepo.createSession(
+      user.id,
+      this.hashToken(accessToken),
       expiresAt,
-    });
-    return {
-      accessToken,
-      user: {
-        id: user.id,
-        username: user.username,
-        email: user.email,
-        elo: user.elo,
-        wins: user.wins,
-        losses: user.losses,
-        draws: user.draws,
-      },
-    };
+    );
+    return { accessToken, user };
   }
 
   private hashToken(token: string): string {
