@@ -33,7 +33,7 @@ describe('HistoryService', () => {
     ).rejects.toThrow(BadRequestException);
   });
 
-  it('forwards humanPlayer when updating PVE Elo and clears history', async () => {
+  it('saves PVE history without mutating Elo from client payload and clears history', async () => {
     await service.create('u1', {
       mode: 'PVE',
       difficulty: 'hard',
@@ -42,7 +42,7 @@ describe('HistoryService', () => {
       totalMoves: 12,
       moves: [112, 113],
     });
-    expect(eloCalls).toEqual([{ winner: 'O', humanPlayer: 'O' }]);
+    expect(eloCalls).toEqual([]);
     expect(await service.clear('u1')).toEqual({ deletedCount: 3 });
   });
 });

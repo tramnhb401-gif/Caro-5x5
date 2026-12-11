@@ -51,7 +51,8 @@ export function HistoryScreen() {
           <View className="gap-3 pb-10">
             {matches.map((item) => {
               const isDraw = item.winner === 'DRAW';
-              const isPlayerWin = item.mode === 'PVE' && item.winner === 'X';
+              const humanSide = item.humanPlayer ?? 'X';
+              const isPlayerWin = item.mode === 'PVE' && item.winner === humanSide;
               const badgeClass = isDraw
                 ? 'bg-amber-100 text-amber-700'
                 : isPlayerWin || item.mode === 'PVP_LOCAL'
@@ -61,7 +62,7 @@ export function HistoryScreen() {
               const resultText = isDraw
                 ? 'Hòa cờ'
                 : item.mode === 'PVE'
-                  ? item.winner === 'X'
+                  ? isPlayerWin
                     ? 'Bạn thắng'
                     : 'AI thắng'
                   : `${item.winner} thắng`;

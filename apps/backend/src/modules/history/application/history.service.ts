@@ -30,11 +30,8 @@ export class HistoryService {
     if (!Number.isInteger(input.totalMoves) || input.totalMoves < 1 || input.totalMoves > TOTAL_CELLS) {
       throw new BadRequestException(`totalMoves phải từ 1 đến ${TOTAL_CELLS}.`);
     }
-    const match = await this.repo.createMatch(userId, input);
-    if (input.mode === 'PVE') {
-      await this.repo.updatePlayerElo(userId, input.winner, input.humanPlayer);
-    }
-    return match;
+    // Chỉ lưu lịch sử; không cộng Elo từ payload client để chống gian lận (Elo chỉ cập nhật trong MatchService)
+    return this.repo.createMatch(userId, input);
   }
 
   async clear(userId: string): Promise<{ deletedCount: number }> {

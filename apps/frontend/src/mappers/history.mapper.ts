@@ -9,6 +9,7 @@ export function mapMatchHistoryDtoToDomain(
     mode: dto.mode,
     difficulty: dto.difficulty,
     winner: dto.winner,
+    humanPlayer: dto.humanPlayer,
     totalMoves: dto.totalMoves,
     playedAt: dto.playedAt,
   };

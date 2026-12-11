@@ -25,6 +25,7 @@ export interface MatchHistoryItem {
   mode: GameMode;
   difficulty?: AiDifficulty;
   winner: Player | 'DRAW';
+  humanPlayer?: Player;
   totalMoves: number;
   playedAt: string; // ISO string
 }

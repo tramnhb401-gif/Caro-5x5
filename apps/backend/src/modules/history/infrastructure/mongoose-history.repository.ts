@@ -30,6 +30,7 @@ export class MongooseHistoryRepository implements IHistoryRepository {
       mode: m.mode,
       ...(m.difficulty ? { difficulty: m.difficulty } : {}),
       winner: m.winner,
+      humanPlayer: m.humanPlayer ?? 'X',
       totalMoves: m.totalMoves,
       playedAt: m.playedAt.toISOString(),
     }));
@@ -49,6 +50,7 @@ export class MongooseHistoryRepository implements IHistoryRepository {
       mode: created.mode,
       ...(created.difficulty ? { difficulty: created.difficulty } : {}),
       winner: created.winner,
+      humanPlayer: created.humanPlayer ?? 'X',
       totalMoves: created.totalMoves,
       playedAt: created.playedAt.toISOString(),
     };
